@@ -124,7 +124,16 @@ public class registerpage extends javax.swing.JFrame {
         return;
     }
 config con = new config();
-    String sql = "INSERT INTO tble_user(name, email, password, role, status) VALUES (?, ?, ?, ?, ?)";
+
+    String sql = "SELECT * FROM tble_user WHERE email = ?";
+                String emVal = con.emailVal(sql, email.getText());
+
+                if (emVal != null) {
+                    JOptionPane.showMessageDialog(null, "EMAIL IS ALREADY USED, TRY ANOTHER!");
+                    return;
+                }
+
+    sql = "INSERT INTO tble_user(name, email, password, role, status) VALUES (?, ?, ?, ?, ?)";
     con.addRecord(sql, username, emailAddr, pass, role, "Inactive");
 
     JOptionPane.showMessageDialog(this, "User registered successfully as " + role + "!");

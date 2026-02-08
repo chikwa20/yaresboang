@@ -179,7 +179,7 @@ public class admin extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton9ActionPerformed
 
     private void jButton10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton10ActionPerformed
-   user reg = new user();
+   adminP reg = new adminP();
         reg.setVisible(true);
         this.dispose();           // TODO add your handling code here:
     }//GEN-LAST:event_jButton10ActionPerformed

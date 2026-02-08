@@ -5,6 +5,8 @@
  */
 package admin;
 
+import config.config;
+
 /**
  *
  * @author Randell
@@ -16,7 +18,31 @@ public class userdashboard extends javax.swing.JFrame {
      */
     public userdashboard() {
         initComponents();
+        displayUV();
     }
+    
+    void displayUV(){
+        try {
+                    java.sql.Connection con = config.connectDB();
+                    String sql = "SELECT name, email FROM tble_user WHERE u_id = ?";
+                    java.sql.PreparedStatement pst = con.prepareStatement(sql);
+                    pst.setInt(1, config.loggedInAID);
+
+                    java.sql.ResultSet rs = pst.executeQuery();
+
+                    if (rs.next()) {
+                        un.setText("USERNAME: " + rs.getString("email"));
+                        em.setText("EMAIL: " + rs.getString("name"));
+                    }
+
+                    rs.close();
+                    pst.close();
+                    con.close();
+
+                } catch (Exception e) {
+                    javax.swing.JOptionPane.showMessageDialog(null, e);
+                }
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -39,6 +65,8 @@ public class userdashboard extends javax.swing.JFrame {
         jTextField5 = new javax.swing.JTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
+        em = new javax.swing.JLabel();
+        un = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -103,7 +131,15 @@ public class userdashboard extends javax.swing.JFrame {
             jTable1.getColumnModel().getColumn(2).setResizable(false);
         }
 
-        jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 50, 550, 230));
+        jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 50, 550, 170));
+
+        em.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        em.setText("EMAIL:");
+        jPanel3.add(em, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 280, 240, 20));
+
+        un.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        un.setText("USERNAME:");
+        jPanel3.add(un, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 260, 230, -1));
 
         jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 80, 820, 330));
 
@@ -153,6 +189,7 @@ public class userdashboard extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel em;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
@@ -165,5 +202,6 @@ public class userdashboard extends javax.swing.JFrame {
     private javax.swing.JTextField jTextField3;
     private javax.swing.JTextField jTextField4;
     private javax.swing.JTextField jTextField5;
+    private javax.swing.JLabel un;
     // End of variables declaration//GEN-END:variables
 }

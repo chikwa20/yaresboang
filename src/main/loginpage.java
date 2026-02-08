@@ -100,10 +100,10 @@ public class loginpage extends javax.swing.JFrame {
         }
         
           config con = new config();
-          String sql = "SELECT * FROM tble_user WHERE email = ? AND passwod = ? AND status = ?";
+          String sql = "SELECT * FROM tble_user WHERE email = ? AND password = ? AND status = ?";
         
-        String accountType = con.authenticate(sql, em.getText(), ps.getText(), "Active");
-    String role = con.authenticate(email, password); // MUST match config method
+        
+        String role = con.authenticate(email, password, "Active"); // MUST match config method
 
         if(role == null){
             JOptionPane.showMessageDialog(this, "Invalid credentials!");

@@ -13,39 +13,38 @@ import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
 import javax.swing.table.DefaultTableModel;
 
-public class user extends javax.swing.JFrame {
+public class adminP extends javax.swing.JFrame {
 
     /**
      * Creates new form user
      */
-    public user() {
+    public adminP() {
         initComponents();
-        
         displayUV();
     }
     
     
     void displayUV(){
-try {
-            java.sql.Connection con = config.connectDB();
-            String sql = "SELECT name, email FROM tble_user WHERE u_id = ?";
-            java.sql.PreparedStatement pst = con.prepareStatement(sql);
-            pst.setInt(1, config.loggedInAID);
+        try {
+                    java.sql.Connection con = config.connectDB();
+                    String sql = "SELECT name, email FROM tble_user WHERE u_id = ?";
+                    java.sql.PreparedStatement pst = con.prepareStatement(sql);
+                    pst.setInt(1, config.loggedInAID);
 
-            java.sql.ResultSet rs = pst.executeQuery();
+                    java.sql.ResultSet rs = pst.executeQuery();
 
-            if (rs.next()) {
-                un.setText("USERNAME: " + rs.getString("email"));
-                em.setText("EMAIL: " + rs.getString("name"));
-            }
+                    if (rs.next()) {
+                        un.setText("USERNAME: " + rs.getString("email"));
+                        em.setText("EMAIL: " + rs.getString("name"));
+                    }
 
-            rs.close();
-            pst.close();
-            con.close();
+                    rs.close();
+                    pst.close();
+                    con.close();
 
-        } catch (Exception e) {
-            javax.swing.JOptionPane.showMessageDialog(null, e);
-        }
+                } catch (Exception e) {
+                    javax.swing.JOptionPane.showMessageDialog(null, e);
+                }
 }
 
     /**
@@ -136,20 +135,21 @@ try {
                 }
             }
         } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(user.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(adminP.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(user.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(adminP.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(user.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(adminP.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(user.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(adminP.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
+        //</editor-fold>
         //</editor-fold>
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new user().setVisible(true);
+                new adminP().setVisible(true);
             }
         });
     }

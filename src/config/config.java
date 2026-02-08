@@ -9,6 +9,7 @@ import javax.swing.JTable;
 import net.proteanit.sql.DbUtils;
 
 public class config {
+    
     public static int loggedInAID;
 
     // Connect to SQLite
@@ -40,7 +41,7 @@ public class config {
     }
 
     // Authenticate user/admin and return role
-    public String authenticate(String usernameOrEmail, String password) {
+    public String authenticate(String usernameOrEmail, String password, String active) {
         String role = null;
         
         String sql = "SELECT u_id, role, status FROM tble_user WHERE (email = ? OR name = ?) AND password  = ? AND status = ?";
@@ -50,7 +51,7 @@ public class config {
             pstmt.setString(1, usernameOrEmail);
             pstmt.setString(2, usernameOrEmail);
             pstmt.setString(3, password);
-            pstmt.setString(4, "Active");
+            pstmt.setString(4, active);
             
             
             try (ResultSet rs = pstmt.executeQuery()) {
@@ -80,8 +81,26 @@ public class config {
             System.out.println("Error displaying data: " + e.getMessage());
         }
     }
+    
+    
+    public String emailVal(String sql, Object... values) {
+    try (Connection conn = connectDB();
+         PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
-    public String authenticate(String sql, String text, String text0, String active) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        for (int i = 0; i < values.length; i++) {
+            pstmt.setObject(i + 1, values[i]);
+        }
+
+        try (ResultSet rs = pstmt.executeQuery()) {
+            if (rs.next()) {
+                return rs.getString("email");
+            }
+        }
+    } catch (SQLException e) {
+        System.out.println("Error: " + e.getMessage());
     }
+    return null;
+}
+
+ 
 }
